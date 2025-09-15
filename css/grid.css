@@ -1,0 +1,154 @@
+#grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    gap: 2px;
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    user-select: none;
+}
+
+.cell {
+    background-color: white;
+    border: 1px solid #ddd;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    aspect-ratio: 1/1;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.cell.start {
+    background-color: #4caf50;
+    border-color: #2e7d32;
+}
+
+.cell.end {
+    background-color: #f44336;
+    border-color: #c62828;
+}
+
+.cell.wall {
+    background-color: #607d8b;
+    border-color: #455a64;
+}
+
+.cell.visited {
+    background-color: #bbdefb;
+    border-color: #90caf9;
+}
+
+.cell.path {
+    background-color: #ffeb3b;
+    border-color: #fdd835;
+}
+
+.cell.frontier {
+    background-color: #ce93d8;
+    border-color: #ba68c8;
+}
+
+.cell.weighted {
+    position: relative;
+    background-color: #f5f5f5;
+}
+
+.cell.weighted::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 10%,
+        rgba(0, 0, 0, 0.2) 10%,
+        rgba(0, 0, 0, 0.2) 20%
+    );
+    opacity: var(--weight-opacity, 0.5);
+}
+
+.cell-value {
+    position: absolute;
+    font-size: 8px;
+    color: #333;
+    display: none;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 1px;
+    border-radius: 2px;
+}
+
+.cell-value.f {
+    top: 1px;
+    left: 1px;
+}
+
+.cell-value.g {
+    bottom: 1px;
+    left: 1px;
+}
+
+.cell-value.h {
+    top: 1px;
+    right: 1px;
+}
+
+.show-values .cell-value {
+    display: block;
+}
+
+.legend-color.start {
+    background-color: #4caf50;
+    border-color: #2e7d32;
+}
+
+.legend-color.end {
+    background-color: #f44336;
+    border-color: #c62828;
+}
+
+.legend-color.wall {
+    background-color: #607d8b;
+    border-color: #455a64;
+}
+
+.legend-color.visited {
+    background-color: #bbdefb;
+    border-color: #90caf9;
+}
+
+.legend-color.path {
+    background-color: #ffeb3b;
+    border-color: #fdd835;
+}
+
+.legend-color.frontier {
+    background-color: #ce93d8;
+    border-color: #ba68c8;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.cell.animating {
+    animation: pulse 0.5s ease;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstracja Algorytmu A*</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/controls.css">
+    <link rel="stylesheet" href="css/comparison.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Demonstracja Algorytmu A*</h1>
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="label">Status:</span>
+                    <span id="status-text">Gotowy</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Kroki:</span>
+                    <span id="steps-count">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Długość ścieżki:</span>
+                    <span id="path-length">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="grid-container">
+                <div id="grid"></div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color start"></div>
+                        <span>Start</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color end"></div>
+                        <span>Cel</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color wall"></div>
+                        <span>Przeszkoda</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color visited"></div>
+                        <span>Odwiedzone</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color path"></div>
+                        <span>Ścieżka</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color frontier"></div>
+                        <span>Frontiera</span>
+                    </div>
+                </div>
+				
+				<div class="info-panel">
+					<h2>Informacje o algorytmie A*</h2>
+					<p>Algorytm A* jest heurystycznym algorytmem służącym do znajdowania najkrótszej ścieżki w grafie. </p>
+					<p>Funkcja oceny węzła: <strong>f(n) = g(n) + h(n)</strong>, gdzie:</p>
+					<ul>
+						<li><strong>g(n)</strong> to koszt dotarcia do węzła n od węzła początkowego</li>
+						<li><strong>h(n)</strong> to szacowany koszt od węzła n do celu (heurystyka)</li>
+					</ul>
+					<p>Algorytm gwarantuje znalezienie najkrótszej ścieżki, jeśli heurystyka nie przeszacowuje kosztu.</p>
+				</div>
+				
+            </div>
+
+            <div class="controls-container">
+                <div class="control-panel">
+                    <h2>Sterowanie</h2>
+                    <div class="control-group">
+                        <button id="start-button" class="game-button"><i class="fas fa-play"></i> Rozpocznij</button>
+                        <button id="reset-button" class="game-button"><i class="fas fa-redo"></i> Resetuj</button>
+                        <button id="clear-button" class="game-button"><i class="fas fa-trash"></i> Wyczyść</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-item">
+                            <label for="speed-slider">Prędkość:</label>
+                            <input type="range" id="speed-slider" min="1" max="100" value="50">
+                        </div>
+                        <div class="control-item">
+                            <label for="grid-size">Rozmiar siatki:</label>
+                            <select id="grid-size">
+                                <option value="10">10 x 10</option>
+                                <option value="15">15 x 15</option>
+                                <option value="20" selected>20 x 20</option>
+                                <option value="30">30 x 30</option>
+                                <option value="40">40 x 40</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Opcje algorytmu</h2>
+                    <div class="control-group">
+                        <div class="control-item">
+                            <label for="heuristic-select">Heurystyka:</label>
+                            <select id="heuristic-select">
+                                <option value="manhattan">Manhattan</option>
+                                <option value="euclidean">Euklidesowa</option>
+                                <option value="chebyshev">Czebyszew</option>
+                                <option value="octile">Octile</option>
+                            </select>
+                        </div>
+                        <div class="control-item">
+                            <label for="allow-diagonal">Ruchy po przekątnej:</label>
+                            <input type="checkbox" id="allow-diagonal">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Narzędzia</h2>
+                    <div class="control-group tools-group">
+                        <button id="start-tool" class="tool-button selected"><i class="fas fa-flag"></i> Start</button>
+                        <button id="end-tool" class="tool-button"><i class="fas fa-flag-checkered"></i> Cel</button>
+                        <button id="wall-tool" class="tool-button"><i class="fas fa-square"></i> Przeszkoda</button>
+                        <button id="erase-tool" class="tool-button"><i class="fas fa-eraser"></i> Usuń</button>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Scenariusze</h2>
+                    <div class="control-group">
+                        <button id="maze-button" class="game-button"><i class="fas fa-th"></i> Generuj labirynt</button>
+                        <button id="obstacles-button" class="game-button"><i class="fas fa-cubes"></i> Losowe przeszkody</button>
+                        <button id="weighted-button" class="game-button"><i class="fas fa-mountain"></i> Teren z wagami</button>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Porównanie Heurystyk</h2>
+                    <div class="control-group">
+                        <button id="compare-button" class="game-button compare-btn"><i class="fas fa-chart-bar"></i> Porównaj Wszystkie</button>
+                        <div class="compare-options">
+                            <label>
+                                <input type="checkbox" id="compare-steps" checked>
+                                Liczba kroków
+                            </label>
+                            <label>
+                                <input type="checkbox" id="compare-time" checked>
+                                Czas wykonania
+                            </label>
+                            <label>
+                                <input type="checkbox" id="compare-optimality" checked>
+                                Optymalność
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Modal porównania -->
+    <div id="comparison-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Porównanie Heurystyk A*</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="comparison-progress" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="progress-text">Testowanie heurystyki: Manhattan...</div>
+                </div>
+                <div id="comparison-results" class="results-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Heurystyka</th>
+                                <th>Kroki</th>
+                                <th>Długość ścieżki</th>
+                                <th>Czas (ms)</th>
+                                <th>Optymalność</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                        </tbody>
+                    </table>
+                    <div id="summary-stats" class="summary-section">
+                        <h3>Podsumowanie</h3>
+                        <div id="best-performance"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skrypty -->
+    <script src="js/utils.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/heuristics.js"></script>
+    <script src="js/astar.js"></script>
+    <script src="js/scenarios.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/comparison.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
